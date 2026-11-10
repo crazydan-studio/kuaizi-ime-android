@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'com.tencent.vasdolly'
+    id 'org.jetbrains.kotlin.android'
 }
 
 android {
@@ -76,6 +77,9 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
     }
     dependenciesInfo {
         // <<<< 可重复构建不能在发布包中包含依赖信息：
