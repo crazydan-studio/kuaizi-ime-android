@@ -17,29 +17,19 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.view;
+package org.crazydan.studio.app.ime.kuaizi.ui.view
 
-import java.util.List;
+import android.content.Context
+import android.util.AttributeSet
+import androidx.annotation.Nullable
+import org.crazydan.studio.app.ime.kuaizi.core.input.InputViewData
 
-import android.content.Context;
-import android.util.AttributeSet;
-import androidx.annotation.Nullable;
-import org.crazydan.studio.app.ime.kuaizi.core.input.InputViewData;
+class InputListViewReadonly(
+    context: Context,
+    @Nullable attrs: AttributeSet?,
+) : InputListViewBase(context, attrs) {
 
-/**
- * 只读的 {@link InputListView}
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2023-12-04
- */
-public class InputListViewReadonly extends InputListViewBase {
-
-    public InputListViewReadonly(Context context, @Nullable AttributeSet attrs) {
-        super(context, attrs);
-    }
-
-    @Override
-    protected void scrollToSelectedInput(List<InputViewData> dataList) {
+    override fun scrollToSelectedInput(dataList: List<InputViewData>) {
         // 由父 InputList 处理定位
     }
 }

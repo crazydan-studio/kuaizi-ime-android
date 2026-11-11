@@ -54,8 +54,8 @@ class InputQuickViewData internal constructor(
 
     companion object {
         @JvmStatic
-        fun from(dataList: List<*>): List<InputQuickViewData> {
-            if (dataList.isEmpty()) {
+        fun from(dataList: List<*>?): List<InputQuickViewData> {
+            if (dataList.isNullOrEmpty()) {
                 return emptyList()
             }
 
