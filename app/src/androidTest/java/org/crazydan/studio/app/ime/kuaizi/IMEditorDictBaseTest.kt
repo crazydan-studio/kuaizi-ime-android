@@ -17,32 +17,31 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi;
+package org.crazydan.studio.app.ime.kuaizi
 
-import java.util.concurrent.CompletableFuture;
+import android.content.Context
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.AfterClass
+import org.junit.BeforeClass
 
-import android.content.Context;
-import androidx.test.platform.app.InstrumentationRegistry;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
+abstract class IMEditorDictBaseTest {
 
-/**
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-11-05
- */
-public abstract class IMEditorDictBaseTest {
+    companion object {
 
-    @BeforeClass
-    public static void before() throws Exception {
-        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        @BeforeClass
+        @JvmStatic
+        fun before() {
+            val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
 
-        CompletableFuture<Void> promise = IMEditorDict.instance().open(context);
-        // 确保数据库初始完毕
-        promise.get();
-    }
+            val promise = IMEditorDict.instance().open(context)
+            // 确保数据库初始完毕
+            promise.get()
+        }
 
-    @AfterClass
-    public static void after() {
-        IMEditorDict.instance().close();
+        @AfterClass
+        @JvmStatic
+        fun after() {
+            IMEditorDict.instance().close()
+        }
     }
 }
