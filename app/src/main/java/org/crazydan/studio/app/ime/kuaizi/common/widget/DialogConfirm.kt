@@ -59,12 +59,12 @@ class DialogConfirm private constructor(
         return this
     }
 
-    fun setNegativeButton(resId: Int, listener: View.OnClickListener): DialogConfirm {
+    fun setNegativeButton(resId: Int, listener: View.OnClickListener?): DialogConfirm {
         this.negativeBtn = Button(getString(resId), listener)
         return this
     }
 
-    fun setPositiveButton(resId: Int, listener: View.OnClickListener): DialogConfirm {
+    fun setPositiveButton(resId: Int, listener: View.OnClickListener?): DialogConfirm {
         this.positiveBtn = Button(getString(resId), listener)
         return this
     }

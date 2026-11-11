@@ -46,7 +46,7 @@ object UserInputFavoriteDBHelper {
 
         execSQLite(
             db, clause, arrayOf<Any?>(
-                favorite.type, favorite.text, favorite.html, favorite.shortcut, favorite.createdAt.time
+                favorite.type, favorite.text, favorite.html, favorite.shortcut, favorite.createdAt!!.time
             )
         )
 
@@ -65,7 +65,7 @@ object UserInputFavoriteDBHelper {
 
         execSQLite(
             db, clause, arrayOf<Any?>(
-                newFavorite.usedCount, newFavorite.usedAt.time, newFavorite.id
+                newFavorite.usedCount, newFavorite.usedAt!!.time, newFavorite.id
             )
         )
 

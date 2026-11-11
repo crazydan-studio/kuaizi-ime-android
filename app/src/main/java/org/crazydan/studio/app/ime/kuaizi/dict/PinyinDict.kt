@@ -72,7 +72,7 @@ class PinyinDict(
         val map = LinkedHashMap<Int, InputWord>()
         getAllPinyinWordsByCharsId(this.db, pinyinCharsId).forEach { word ->
             // 保持候选字的顺序不变
-            map.putIfAbsent(word.id, word)
+            map.putIfAbsent(word.id!!, word)
         }
         return map
     }
@@ -120,19 +120,19 @@ class PinyinDict(
                 continue
             }
 
-            val chars = input.joinedKeyChars
+            val chars = input.getJoinedKeyChars()
             val charsId = getPinyinCharsTree().getCharsId(chars)
             if (charsId == null) {
                 continue
             }
 
             val charsIndex = pinyinCharsIdList.size
-            if (i < lastAutoConfirmedUntilIndex || input.isWordConfirmed) {
-                confirmedPhraseWords[charsIndex] = input.word.id
+            if (i < lastAutoConfirmedUntilIndex || input.isWordConfirmed()) {
+                confirmedPhraseWords[charsIndex] = input.getWord()!!.id!!
             }
 
             pinyinCharsPlaceholderMap[i] = charsIndex
-            pinyinCharsIdList.add(charsId)
+            pinyinCharsIdList.add(charsId!!)
         }
 
         val phraseWordsList = predictPinyinPhrase(
@@ -176,7 +176,7 @@ class PinyinDict(
 
         val tries = 4
         val total = wordGlyphIdList.size
-        val keywordIdsList = ArrayList<Array<Int>>(tries)
+        val keywordIdsList = ArrayList<Array<Int?>>(tries)
         var i = total - 1
         while (i >= 0 && i >= total - tries) {
             val keywordIds = wordGlyphIdList.subList(i, total).toTypedArray()

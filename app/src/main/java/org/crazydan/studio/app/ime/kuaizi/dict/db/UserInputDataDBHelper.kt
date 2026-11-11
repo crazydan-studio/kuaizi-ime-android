@@ -109,7 +109,7 @@ object UserInputDataDBHelper {
      *         关键字的[字形][PinyinWord.glyphId] id 列表
      */
     @JvmStatic
-    fun getEmojisByKeyword(db: SQLiteDatabase, keywordIdsList: List<Array<Int>>, top: Int): List<EmojiWord> {
+    fun getEmojisByKeyword(db: SQLiteDatabase, keywordIdsList: List<Array<Int?>>, top: Int): List<EmojiWord> {
         // 直接查出全部表情，再对其做关键字过滤，以避免模糊查询存在性能问题
         val params = object : SQLiteQueryParams<KeywordEmoji>() {
             init {
@@ -146,7 +146,7 @@ object UserInputDataDBHelper {
      *         是否反向更新，即，减掉对表情的使用权重
      */
     @JvmStatic
-    fun saveUsedEmojis(db: SQLiteDatabase, emojiIds: Collection<Int>, reverse: Boolean) {
+    fun saveUsedEmojis(db: SQLiteDatabase, emojiIds: Collection<Int?>, reverse: Boolean) {
         val argsList = statsWeightArgsList(emojiIds)
 
         if (!reverse) {

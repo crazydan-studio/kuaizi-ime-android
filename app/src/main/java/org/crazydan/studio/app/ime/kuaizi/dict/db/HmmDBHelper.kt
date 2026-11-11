@@ -279,7 +279,7 @@ object HmmDBHelper {
         return Hmm.calcTransProb(
             phrase.map { w ->
                 // 以 拼音字 id 与 拼音字母组合 id 代表短语中的字
-                "${w.id}:${w.spell.charsId}"
+                "${w.id}:${w.spell!!.charsId}"
             }
         )
     }

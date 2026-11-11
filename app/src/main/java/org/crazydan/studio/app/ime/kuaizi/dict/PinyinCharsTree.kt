@@ -68,7 +68,7 @@ class PinyinCharsTree internal constructor(
 
     /** 获取指定[输入][CharInput]的拼音字母组合的 id */
     fun getCharsId(input: CharInput): Int? {
-        val chars = input.joinedKeyChars
+        val chars = input.getJoinedKeyChars()
 
         return getCharsId(chars)
     }

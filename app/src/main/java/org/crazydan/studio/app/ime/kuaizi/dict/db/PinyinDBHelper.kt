@@ -60,7 +60,7 @@ object PinyinDBHelper {
             null
         )
 
-        return wordList.associateBy { word -> word.id }
+        return wordList.associateBy { word -> word.id!! }
     }
 
     /**
@@ -121,7 +121,7 @@ object PinyinDBHelper {
 
         val words: Collection<PinyinWord>
         if (wordId != null) {
-            words = getPinyinWordsByWordId(db, setOf(wordId)).values
+            words = getPinyinWordsByWordId(db, setOf(wordId!!)).values
         } else {
             words = queryPinyinWords(db, "py_.spell_chars_id_ = ?", arrayOf("$pinyinCharsId"), 1)
         }
