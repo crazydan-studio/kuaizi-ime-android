@@ -17,12 +17,12 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.input;
+package org.crazydan.studio.app.ime.kuaizi.core.input
 
-import org.crazydan.studio.app.ime.kuaizi.R;
+import org.crazydan.studio.app.ime.kuaizi.R
 
 /** 输入文本的类型 */
-public enum InputTextType {
+enum class InputTextType(@JvmField val labelResId: Int) {
     /** 文本 */
     text(R.string.value_text_type_normal),
     /** HTML 富文本 */
@@ -43,18 +43,15 @@ public enum InputTextType {
     address(R.string.value_text_type_address),
     ;
 
-    public final int labelResId;
-
-    InputTextType(int labelResId) {
-        this.labelResId = labelResId;
-    }
-
-    public static InputTextType valueByName(String name) {
-        for (InputTextType value : values()) {
-            if (value.name().equalsIgnoreCase(name)) {
-                return value;
+    companion object {
+        @JvmStatic
+        fun valueByName(name: String?): InputTextType? {
+            for (value in entries) {
+                if (value.name.equals(name, ignoreCase = true)) {
+                    return value
+                }
             }
+            return null
         }
-        return null;
     }
 }

@@ -17,37 +17,41 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.input;
+package org.crazydan.studio.app.ime.kuaizi.core.input
 
-import androidx.annotation.NonNull;
-import org.crazydan.studio.app.ime.kuaizi.core.Input;
+import org.crazydan.studio.app.ime.kuaizi.core.Input
 
 /**
- * 间隙{@link Input 输入}
+ * 间隙[输入][Input]
  * <p/>
  * 用于在相邻两个非 Gap 输入之间插入间隔，以方便选择和处理输入光标
  *
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2023-07-06
  */
-public class GapInput extends Input {
+class GapInput : Input() {
 
-    @Override
-    protected boolean isEmpty() {return true;}
+    override fun isEmpty(): Boolean {
+        return true
+    }
 
-    @Override
-    public Input copy() {return new GapInput();}
+    override fun copy(): Input {
+        return GapInput()
+    }
 
-    @Override
-    public StringBuilder getText(Option option) {return new StringBuilder();}
+    override fun getText(option: Option?): StringBuilder {
+        return StringBuilder()
+    }
 
-    @NonNull
-    @Override
-    public String toString() {return "Gap";}
+    override fun toString(): String {
+        return "Gap"
+    }
 
-    @Override
-    public boolean equals(Object o) {return this == o;}
+    override fun equals(o: Any?): Boolean {
+        return this === o
+    }
 
-    @Override
-    public int hashCode() {return System.identityHashCode(this);}
+    override fun hashCode(): Int {
+        return System.identityHashCode(this)
+    }
 }

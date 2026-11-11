@@ -17,60 +17,54 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.input;
+package org.crazydan.studio.app.ime.kuaizi.core.input
 
-import java.util.Objects;
-
-import org.crazydan.studio.app.ime.kuaizi.common.Immutable;
+import org.crazydan.studio.app.ime.kuaizi.common.Immutable
+import java.util.Objects
 
 /**
- * {@link CharInput 字符输入}对应的{@link CharInput#getWord() 输入字}
+ * [字符输入][CharInput]对应的[输入字][CharInput.getWord]
  *
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2023-07-08
  */
-public abstract class InputWord extends Immutable {
+abstract class InputWord protected constructor(builder: Builder<*, *>) : Immutable(builder) {
     /** 对象 id，一般对应持久化的主键值 */
-    public final Integer id;
+    @JvmField
+    val id: Int?
     /** 值 */
-    public final String value;
+    @JvmField
+    val value: String?
     /** 字的权重 */
-    public final int weight;
+    @JvmField
+    val weight: Int
 
-    protected InputWord(Builder<?, ?> builder) {
-        super(builder);
-
-        this.id = builder.id;
-        this.value = builder.value;
-        this.weight = builder.weight;
+    init {
+        this.id = builder.id
+        this.value = builder.value
+        this.weight = builder.weight
     }
 
-    @Override
-    public String toString() {
-        return this.value + '(' + this.id + ')';
+    override fun toString(): String {
+        return this.value + "(" + this.id + ")"
     }
 
-    /** {@link InputWord} 的构建器 */
-    protected static abstract class Builder< //
-            B extends Builder<B, W>, //
-            W extends InputWord //
-            > extends Immutable.Builder<W> {
-        private Integer id;
-        private String value;
-        private int weight;
+    /** [InputWord] 的构建器 */
+    abstract class Builder<B : Builder<B, W>, W : InputWord> : Immutable.Builder<W>() {
+        var id: Int? = null
+        var value: String? = null
+        var weight: Int = 0
 
         // ===================== Start: 构建函数 ===================
 
-        @Override
-        protected void reset() {
-            this.id = null;
-            this.value = null;
-            this.weight = 0;
+        override fun reset() {
+            this.id = null
+            this.value = null
+            this.weight = 0
         }
 
-        @Override
-        public int hashCode() {
-            return Objects.hash(this.id, this.value, this.weight);
+        override fun hashCode(): Int {
+            return Objects.hash(this.id, this.value, this.weight)
         }
 
         // ===================== End: 构建函数 ===================
@@ -78,21 +72,24 @@ public abstract class InputWord extends Immutable {
         // ===================== Start: 构建配置 ===================
 
         /** @see InputWord#id */
-        public B id(Integer id) {
-            this.id = id;
-            return (B) this;
+        @Suppress("UNCHECKED_CAST")
+        fun id(id: Int?): B {
+            this.id = id
+            return this as B
         }
 
         /** @see InputWord#value */
-        public B value(String value) {
-            this.value = value;
-            return (B) this;
+        @Suppress("UNCHECKED_CAST")
+        fun value(value: String?): B {
+            this.value = value
+            return this as B
         }
 
         /** @see InputWord#weight */
-        public B weight(int weight) {
-            this.weight = weight;
-            return (B) this;
+        @Suppress("UNCHECKED_CAST")
+        fun weight(weight: Int): B {
+            this.weight = weight
+            return this as B
         }
 
         // ===================== End: 构建配置 ===================

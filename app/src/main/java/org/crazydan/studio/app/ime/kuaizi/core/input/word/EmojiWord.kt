@@ -17,11 +17,11 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.input.word;
+package org.crazydan.studio.app.ime.kuaizi.core.input.word
 
-import java.util.function.Consumer;
-
-import org.crazydan.studio.app.ime.kuaizi.core.input.InputWord;
+import org.crazydan.studio.app.ime.kuaizi.common.Immutable
+import org.crazydan.studio.app.ime.kuaizi.core.input.InputWord
+import java.util.function.Consumer
 
 /**
  * 表情字
@@ -29,31 +29,19 @@ import org.crazydan.studio.app.ime.kuaizi.core.input.InputWord;
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2023-08-26
  */
-public class EmojiWord extends InputWord {
-    private final static Builder builder = new Builder();
+class EmojiWord protected constructor(builder: Builder) : InputWord(builder) {
 
-    /** 构建 {@link EmojiWord} */
-    public static EmojiWord build(Consumer<Builder> c) {
-        return Builder.build(builder, c);
+    override fun toString(): String {
+        return this.value!!
     }
 
-    protected EmojiWord(Builder builder) {
-        super(builder);
-    }
-
-    @Override
-    public String toString() {
-        return this.value;
-    }
-
-    /** {@link EmojiWord} 的构建器 */
-    public static class Builder extends InputWord.Builder<Builder, EmojiWord> {
+    /** [EmojiWord] 的构建器 */
+    class Builder : InputWord.Builder<Builder, EmojiWord>() {
 
         // ===================== Start: 构建函数 ===================
 
-        @Override
-        protected EmojiWord build() {
-            return new EmojiWord(this);
+        override fun build(): EmojiWord {
+            return EmojiWord(this)
         }
 
         // ===================== End: 构建函数 ===================
@@ -61,5 +49,15 @@ public class EmojiWord extends InputWord {
         // ===================== Start: 构建配置 ===================
 
         // ===================== End: 构建配置 ===================
+    }
+
+    companion object {
+        private val builder = Builder()
+
+        /** 构建 [EmojiWord] */
+        @JvmStatic
+        fun build(c: Consumer<Builder>): EmojiWord {
+            return Immutable.Builder.build(builder, c)
+        }
     }
 }
