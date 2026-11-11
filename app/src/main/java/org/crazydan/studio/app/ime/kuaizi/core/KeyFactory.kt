@@ -25,7 +25,7 @@ package org.crazydan.studio.app.ime.kuaizi.core
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2023-06-30
  */
-interface KeyFactory {
+fun interface KeyFactory {
 
     /**
      * 获取当前状态下的二维矩阵 [Key]
