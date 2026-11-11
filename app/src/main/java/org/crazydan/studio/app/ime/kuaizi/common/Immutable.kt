@@ -91,7 +91,7 @@ abstract class Immutable protected constructor(builder: Builder<*>) {
         }
 
         /** 为便于构建器作为单例复用，必须在 [build] 返回之前，重置所有的构建配置 */
-        protected abstract fun reset()
+        abstract fun reset()
 
         /**
          * 在不可变对象的构造函数中根据构建器的配置为只读属性赋初始值
@@ -99,10 +99,10 @@ abstract class Immutable protected constructor(builder: Builder<*>) {
          * 注意，相关属性的值转换和处理操作需在传给不可变对象的构造函数之前完成，
          * 以使其构造函数内仅需直接引用构建器的属性值，确保二者的 [hashCode] 是相同的
          */
-        protected abstract fun build(): O
+        abstract fun build(): O
 
         /** 从指定 [Immutable] 中复制初始的构建配置 */
-        protected open fun doCopy(source: O) {}
+        open fun doCopy(source: O) {}
     }
 
     /**

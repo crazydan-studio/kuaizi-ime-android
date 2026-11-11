@@ -19,8 +19,6 @@
 
 package org.crazydan.studio.app.ime.kuaizi.core.msg.user
 
-import java.util.List
-
 import org.crazydan.studio.app.ime.kuaizi.core.msg.UserInputMsgData
 import org.crazydan.studio.app.ime.kuaizi.core.msg.UserInputMsgType
 
