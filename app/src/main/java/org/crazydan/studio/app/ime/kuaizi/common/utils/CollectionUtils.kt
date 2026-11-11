@@ -64,7 +64,7 @@ object CollectionUtils {
         } else if (c!!.size == 1) {
             first(c)
         } else {
-            c.stream().reduce { _, next -> next }.orElse(null)
+            c!!.reduceOrNull { _, next -> next }
         }
     }
 

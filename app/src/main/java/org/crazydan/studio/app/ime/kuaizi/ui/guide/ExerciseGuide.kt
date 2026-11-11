@@ -226,7 +226,7 @@ class ExerciseGuide : ImeIntegratedActivity(R.layout.guide_exercise_main_activit
 
         //
         this.log.beginTreeLog("Dispatch " + msg.javaClass.simpleName +
-            " to " + this.exerciseList!!.javaClass.simpleName) { arrayOf<Any?>() }
+            " to " + this.exerciseList!!.javaClass.simpleName)
 
         this.exerciseList!!.onMsg(msg)
 
@@ -234,7 +234,7 @@ class ExerciseGuide : ImeIntegratedActivity(R.layout.guide_exercise_main_activit
 
         //
         this.log.beginTreeLog("Dispatch " + msg.javaClass.simpleName +
-            " to " + this.exerciseListView!!.javaClass.simpleName) { arrayOf<Any?>() }
+            " to " + this.exerciseListView!!.javaClass.simpleName)
 
         this.exerciseListView!!.onMsg(msg)
 

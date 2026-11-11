@@ -93,7 +93,7 @@ abstract class RecyclerViewAdapter<I, H : RecyclerView.ViewHolder> protected con
     /** 删除指定位置的数据项 */
     open fun removeItems(positions: MutableList<Int>) {
         // 从高位向低位做删除，以确保待删除数据的位置不变
-        positions.stream().sorted { a, b -> b - a }.forEach { position ->
+        positions.sortedDescending().forEach { position ->
             this.items.removeAt(position)
             notifyItemRemoved(position)
         }

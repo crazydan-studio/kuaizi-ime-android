@@ -21,7 +21,7 @@ package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg
 
 import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.ExerciseViewHolder
 
-class ExerciseViewMsg(
+data class ExerciseViewMsg(
     /** 激活视图的序号 */
     @JvmField val activeIndex: Int,
 )

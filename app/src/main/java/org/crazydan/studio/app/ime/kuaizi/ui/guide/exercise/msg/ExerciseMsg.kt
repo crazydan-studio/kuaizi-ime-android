@@ -21,7 +21,7 @@ package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg
 
 import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.Exercise
 
-class ExerciseMsg(
+data class ExerciseMsg(
     @JvmField val type: ExerciseMsgType,
     @JvmField val data: ExerciseMsgData?,
 )
