@@ -17,54 +17,48 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.keyboard.state;
+package org.crazydan.studio.app.ime.kuaizi.core.keyboard.state
 
-import org.crazydan.studio.app.ime.kuaizi.R;
-import org.crazydan.studio.app.ime.kuaizi.common.Motion;
-import org.crazydan.studio.app.ime.kuaizi.common.Point;
-import org.crazydan.studio.app.ime.kuaizi.core.keyboard.State;
+import org.crazydan.studio.app.ime.kuaizi.R
+import org.crazydan.studio.app.ime.kuaizi.common.Motion
+import org.crazydan.studio.app.ime.kuaizi.common.Point
+import org.crazydan.studio.app.ime.kuaizi.core.keyboard.State
 
 /**
- * {@link State.Type#Editor_Edit_Doing} 的状态数据
+ * [State.Type.Editor_Edit_Doing] 的状态数据
  *
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2025-02-01
  */
-public class EditorEditStateData implements State.Data {
+class EditorEditStateData(
     /** 操作的目标 */
-    public final Target target;
-
+    @JvmField val target: Target,
+    from: Point,
+) : State.Data {
     /** 起点坐标 */
-    private Point from;
+    private var from: Point
     /** 终点坐标 */
-    private Point to;
+    private var to: Point? = null
 
-    public EditorEditStateData(Target target, Point from) {
-        this.target = target;
-        startAt(from);
+    init {
+        this.from = from
     }
 
-    public void startAt(Point from) {
-        this.from = from;
+    fun startAt(from: Point) {
+        this.from = from
     }
 
-    public void moveTo(Point to) {
-        this.to = to;
+    fun moveTo(to: Point) {
+        this.to = to
     }
 
-    public Motion getMotion() {
-        return this.from.motion(this.to);
+    fun getMotion(): Motion {
+        return this.from.motion(this.to!!)
     }
 
-    public enum Target {
+    enum class Target(@JvmField val tipResId: Int) {
         cursor(R.string.text_tip_editor_operation_move_cursor),
         selection(R.string.text_tip_editor_operation_select_range),
         ;
-
-        public final int tipResId;
-
-        Target(int tipResId) {
-            this.tipResId = tipResId;
-        }
     }
 }

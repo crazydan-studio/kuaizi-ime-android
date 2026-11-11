@@ -17,20 +17,36 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.keyboard.state;
+package org.crazydan.studio.app.ime.kuaizi.core.keyboard.state
 
-import org.crazydan.studio.app.ime.kuaizi.core.keyboard.State;
+import org.crazydan.studio.app.ime.kuaizi.core.Key
+import org.crazydan.studio.app.ime.kuaizi.core.keyboard.State
+import java.util.ArrayList
+import java.util.HashMap
 
 /**
- * {@link State.Type#InputChars_Flip_Doing} 的状态数据
+ * [State.Type.InputChars_Slip_Doing] 的状态数据
  *
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2023-10-08
+ * @date 2023-08-15
  */
-public class InputCharsFlipStateData implements State.Data {
-    public final String startChar;
+class InputCharsSlipStateData : State.Data {
+    var level0Key: Key? = null
+    var level1Key: Key? = null
+    var level2Key: Key? = null
 
-    public InputCharsFlipStateData(String startChar) {
-        this.startChar = startChar;
+    private var level2NextCharsValue: Map<Int, List<String>>? = null
+
+    fun getLevel2NextChars(): Map<Int, List<String>>? {
+        return this.level2NextCharsValue
+    }
+
+    fun setLevel2NextChars(level2NextChars: Collection<String>?) {
+        val map = HashMap<Int, MutableList<String>>()
+
+        level2NextChars?.forEach { text ->
+            map.computeIfAbsent(text.length) { ArrayList() }.add(text)
+        }
+        this.level2NextCharsValue = map
     }
 }

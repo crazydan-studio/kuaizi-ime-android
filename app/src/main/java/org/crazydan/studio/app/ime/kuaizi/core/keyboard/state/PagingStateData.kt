@@ -17,12 +17,10 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.keyboard.state;
+package org.crazydan.studio.app.ime.kuaizi.core.keyboard.state
 
-import java.util.List;
-
-import org.crazydan.studio.app.ime.kuaizi.core.input.CharInput;
-import org.crazydan.studio.app.ime.kuaizi.core.keyboard.State;
+import org.crazydan.studio.app.ime.kuaizi.core.input.CharInput
+import org.crazydan.studio.app.ime.kuaizi.core.keyboard.State
 
 /**
  * 分页状态数据
@@ -30,42 +28,37 @@ import org.crazydan.studio.app.ime.kuaizi.core.keyboard.State;
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2023-08-28
  */
-public abstract class PagingStateData<T> implements State.Data {
+abstract class PagingStateData<T> protected constructor(
     /** 分页数据所针对的输入 */
-    public final CharInput input;
-
+    @JvmField val input: CharInput,
     /** 分页大小 */
-    private final int pageSize;
+    private val pageSize: Int,
+) : State.Data {
     /** 分页开始序号 */
-    private int pageStart;
-
-    protected PagingStateData(CharInput input, int pageSize) {
-        this.input = input;
-        this.pageSize = pageSize;
-    }
+    private var pageStart: Int = 0
 
     /** 获取用于分页的全量数据 */
-    public abstract List<T> getPagingData();
+    abstract fun getPagingData(): List<T>
 
     /** 获取用于分页的数据总量 */
-    public int getPagingDataSize() {
-        return getPagingData().size();
+    fun getPagingDataSize(): Int {
+        return getPagingData().size
     }
 
     /** 获取分页大小：单页的数据量 */
-    public int getPageSize() {
-        return this.pageSize;
+    fun getPageSize(): Int {
+        return this.pageSize
     }
 
     /** 获取当前分页的数据起始序号 */
-    public int getPageStart() {
-        correctPageStart();
+    fun getPageStart(): Int {
+        correctPageStart()
 
-        return this.pageStart;
+        return this.pageStart
     }
 
-    public void resetPageStart() {
-        this.pageStart = 0;
+    fun resetPageStart() {
+        this.pageStart = 0
     }
 
     /**
@@ -73,15 +66,15 @@ public abstract class PagingStateData<T> implements State.Data {
      *
      * @return 若有翻页，则返回 <code>true</code>
      */
-    public boolean nextPage() {
-        int total = getPagingDataSize();
-        int start = this.pageStart + getPageSize();
+    fun nextPage(): Boolean {
+        val total = getPagingDataSize()
+        var start = this.pageStart + getPageSize()
 
         if (start >= total) {
             // 进行轮播
-            start = 0;
+            start = 0
         }
-        return updatePageStart(start);
+        return updatePageStart(start)
     }
 
     /**
@@ -89,46 +82,46 @@ public abstract class PagingStateData<T> implements State.Data {
      *
      * @return 若有翻页，则返回 <code>true</code>
      */
-    public boolean prevPage() {
-        int pageSize = getPageSize();
-        int start = this.pageStart - pageSize;
+    fun prevPage(): Boolean {
+        val pageSize = getPageSize()
+        var start = this.pageStart - pageSize
 
         if (start < 0) {
-            start = getLastPageStart();
+            start = getLastPageStart()
         }
-        return updatePageStart(start);
+        return updatePageStart(start)
     }
 
     /** 纠正分页起始序号 */
-    private void correctPageStart() {
-        int total = getPagingDataSize();
-        int start = this.pageStart;
+    private fun correctPageStart() {
+        val total = getPagingDataSize()
+        var start = this.pageStart
 
         // 若起始序号超过数据总量，则回到最后一页
         if (start >= total) {
-            start = getLastPageStart();
+            start = getLastPageStart()
         }
-        updatePageStart(start);
+        updatePageStart(start)
     }
 
-    private boolean updatePageStart(int start) {
+    private fun updatePageStart(start: Int): Boolean {
         if (this.pageStart != start) {
-            this.pageStart = start;
-            return true;
+            this.pageStart = start
+            return true
         }
-        return false;
+        return false
     }
 
-    private int getLastPageStart() {
-        int total = getPagingDataSize();
-        int pageSize = getPageSize();
+    private fun getLastPageStart(): Int {
+        val total = getPagingDataSize()
+        val pageSize = getPageSize()
 
-        int left = total % pageSize;
-        if (left > 0) {
-            return total - left;
+        val left = total % pageSize
+        return if (left > 0) {
+            total - left
         } else {
             // Note：total 可能为 0
-            return Math.max(0, total - pageSize);
+            Math.max(0, total - pageSize)
         }
     }
 }
