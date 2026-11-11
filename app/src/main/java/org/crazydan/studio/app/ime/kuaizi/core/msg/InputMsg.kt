@@ -19,7 +19,6 @@
 
 package org.crazydan.studio.app.ime.kuaizi.core.msg
 
-import java.util.List
 import java.util.Objects
 import java.util.function.Consumer
 
