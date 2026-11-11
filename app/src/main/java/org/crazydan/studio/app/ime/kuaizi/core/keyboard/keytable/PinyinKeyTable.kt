@@ -132,7 +132,7 @@ open class PinyinKeyTable protected constructor(config: KeyTableConfig) : KeyTab
     /** 创建拼音后继字母第 1/2 级按键 */
     open fun createNextCharKeys(
         charsTree: PinyinCharsTree,
-        level0Char: String, level1Char: String, level2Char: String,
+        level0Char: String, level1Char: String?, level2Char: String?,
         level2NextChars: Map<Int, List<String>>,
     ): Array<Array<Key?>> {
         val level0CharsTree = charsTree.getChild(level0Char)
@@ -152,7 +152,7 @@ open class PinyinKeyTable protected constructor(config: KeyTableConfig) : KeyTab
     /** 向 <code>gridKeys</code> 填充拼音[第一级][CharKey.Level.level_1]后继按键 */
     protected fun fillLevel1NextCharKeys(
         gridKeys: Array<Array<Key?>>, level0CharsTree: PinyinCharsTree,
-        level0Char: String, level1Char: String,
+        level0Char: String, level1Char: String?,
     ) {
         // Note: 第 1 级后继按键与键盘初始按键位置保持一致
         for (i in gridKeys.indices) {
@@ -195,7 +195,7 @@ open class PinyinKeyTable protected constructor(config: KeyTableConfig) : KeyTab
     /** 向 <code>gridKeys</code> 填充拼音[第二级][CharKey.Level.level_2]后继按键 */
     protected fun fillLevel2NextCharKeys(
         gridKeys: Array<Array<Key?>>,
-        level0Char: String, level1Char: String, level2Char: String,
+        level0Char: String, level1Char: String?, level2Char: String?,
         level2NextChars: Map<Int, List<String>>,
     ) {
         // 统计按键总数，小于一定数量的，单独布局
@@ -222,7 +222,7 @@ open class PinyinKeyTable protected constructor(config: KeyTableConfig) : KeyTab
 
     /** 按指定坐标 <code>keyCoords</code> 向 <code>gridKeys</code> 填充按键 <code>keys</code> */
     protected fun fillNextCharGridKeys(
-        gridKeys: Array<Array<Key?>>, keyCoords: Array<GridCoord>, keys: List<String>, level0Char: String, level2Char: String
+        gridKeys: Array<Array<Key?>>, keyCoords: Array<GridCoord>, keys: List<String>, level0Char: String, level2Char: String?
     ) {
         val diff = keyCoords.size - keys.size
 
@@ -281,7 +281,7 @@ open class PinyinKeyTable protected constructor(config: KeyTableConfig) : KeyTab
     /** 创建 X 型输入的拼音后继字母第 1/2 级按键 */
     fun createXPadNextCharKeys(
         charsTree: PinyinCharsTree,
-        level0Char: String, level1Char: String,
+        level0Char: String, level1Char: String?,
         level2NextChars: Map<Int, List<String>>,
     ): Array<Array<Key?>> {
         // Note: 不能够先构建初始 XPadKey，再在其上直接修改分区按键，

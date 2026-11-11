@@ -107,7 +107,7 @@ class PinyinKeyTableV2 protected constructor(config: KeyTableConfig) : PinyinKey
 
     override fun createNextCharKeys(
         charsTree: PinyinCharsTree,
-        level0Char: String, level1Char: String, level2Char: String,
+        level0Char: String, level1Char: String?, level2Char: String?,
         level2NextChars: Map<Int, List<String>>,
     ): Array<Array<Key?>> {
         val level0CharsTree = charsTree.getChild(level0Char)
