@@ -17,24 +17,12 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.guide;
+package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.data
 
-import android.graphics.drawable.Drawable;
-import org.crazydan.studio.app.ime.kuaizi.core.Key;
+import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.Exercise
+import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.ExerciseMsgData
+import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.ExerciseMsgType
 
-/**
- * {@link Key} 的图形渲染器
- * <p/>
- * 负责获取与实际输入按键相同的图形
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-12-19
- */
-public interface KeyImageRender {
-
-    /** 添加待渲染的 {@link Key}，并返回按键唯一标识 */
-    String withKey(Key key);
-
-    /** 根据 {@link #withKey} 所生成的唯一标识，渲染该标识对应的 {@link Key} 的图像 */
-    Drawable renderKey(String code, int width, int height);
-}
+class ExerciseListStartDoneMsgData(
+    @JvmField val exercises: List<Exercise>,
+) : ExerciseMsgData()

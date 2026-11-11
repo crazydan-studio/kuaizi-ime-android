@@ -17,27 +17,8 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise;
+package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg
 
-import android.view.View;
-import androidx.annotation.NonNull;
-
-/**
- * 题型为 {@link Exercise.Mode#free} 的练习题视图
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-12-25
- */
-public class ExerciseFreeViewHolder extends ExerciseViewHolder {
-
-    public ExerciseFreeViewHolder(@NonNull View itemView) {
-        super(itemView);
-    }
-
-    @Override
-    public void activateStep(Exercise.ViewData data, int stepIndex, boolean needToReset) {
-        // Note: 自由模式仅包含输入框
-        resetEditorView(data);
-        focusOnEditor();
-    }
+interface ExerciseViewMsgListener {
+    fun onMsg(msg: ExerciseViewMsg)
 }

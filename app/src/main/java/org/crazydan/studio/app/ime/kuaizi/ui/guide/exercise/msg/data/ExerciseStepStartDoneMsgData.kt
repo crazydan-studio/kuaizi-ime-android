@@ -17,12 +17,17 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg;
+package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.data
 
-/**
- * {@link ExerciseMsg} 所携带的数据
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-12-20
- */
-public class ExerciseMsgData {}
+import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.Exercise
+import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.ExerciseMsgData
+import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.ExerciseMsgType
+
+class ExerciseStepStartDoneMsgData(
+    /** 当前的练习 */
+    @JvmField val exercise: Exercise,
+    /** 已开始步骤的序号，在无可运行的步骤时（主要针对自由模式与介绍模式），该值为 -1 */
+    @JvmField val stepIndex: Int,
+    /** 是否为已重启练习 */
+    @JvmField val restarted: Boolean,
+) : ExerciseMsgData()

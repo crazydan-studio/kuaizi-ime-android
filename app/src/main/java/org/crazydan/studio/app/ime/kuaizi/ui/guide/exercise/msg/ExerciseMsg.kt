@@ -17,21 +17,11 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg;
+package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg
 
-import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.ExerciseViewHolder;
+import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.Exercise
 
-/**
- * {@link ExerciseViewHolder} 相关的消息
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-12-20
- */
-public class ExerciseViewMsg {
-    /** 激活视图的序号 */
-    public final int activeIndex;
-
-    public ExerciseViewMsg(int activeIndex) {
-        this.activeIndex = activeIndex;
-    }
-}
+class ExerciseMsg(
+    @JvmField val type: ExerciseMsgType,
+    @JvmField val data: ExerciseMsgData?,
+)

@@ -17,21 +17,8 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg;
+package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg
 
-/**
- * {@link ExerciseMsg} 消息的类型
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-12-20
- */
-public enum ExerciseMsgType {
-    /** 列表已启动 */
-    List_Start_Done,
-
-    /** 步骤已开始 */
-    Step_Start_Done,
-
-    /** 主题样式已更新 */
-    Theme_Update_Done,
+interface ExerciseMsgListener {
+    fun onMsg(msg: ExerciseMsg)
 }

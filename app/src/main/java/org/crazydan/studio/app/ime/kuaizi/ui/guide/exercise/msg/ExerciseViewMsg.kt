@@ -17,24 +17,11 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.data;
+package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg
 
-import java.util.List;
+import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.ExerciseViewHolder
 
-import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.Exercise;
-import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.ExerciseMsgData;
-import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg.ExerciseMsgType;
-
-/**
- * {@link ExerciseMsgType#List_Start_Done} 消息数据
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-12-20
- */
-public class ExerciseListStartDoneMsgData extends ExerciseMsgData {
-    public final List<Exercise> exercises;
-
-    public ExerciseListStartDoneMsgData(List<Exercise> exercises) {
-        this.exercises = exercises;
-    }
-}
+class ExerciseViewMsg(
+    /** 激活视图的序号 */
+    @JvmField val activeIndex: Int,
+)

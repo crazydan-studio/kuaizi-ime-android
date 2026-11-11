@@ -17,22 +17,16 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg;
+package org.crazydan.studio.app.ime.kuaizi.ui.guide
 
-import org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.Exercise;
+import android.graphics.drawable.Drawable
+import org.crazydan.studio.app.ime.kuaizi.core.Key
 
-/**
- * {@link Exercise} 相关的消息
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-12-20
- */
-public class ExerciseMsg {
-    public final ExerciseMsgType type;
-    public final ExerciseMsgData data;
+interface KeyImageRender {
 
-    public ExerciseMsg(ExerciseMsgType type, ExerciseMsgData data) {
-        this.type = type;
-        this.data = data;
-    }
+    /** 添加待渲染的 [Key]，并返回按键唯一标识 */
+    fun withKey(key: Key?): String
+
+    /** 根据 [withKey] 所生成的唯一标识，渲染该标识对应的 [Key] 的图像 */
+    fun renderKey(code: String, width: Int, height: Int): Drawable?
 }

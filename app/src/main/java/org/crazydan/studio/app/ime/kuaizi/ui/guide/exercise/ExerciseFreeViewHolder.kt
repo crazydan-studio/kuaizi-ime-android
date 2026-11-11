@@ -17,15 +17,16 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise.msg;
+package org.crazydan.studio.app.ime.kuaizi.ui.guide.exercise
 
-/**
- * {@link ExerciseViewMsg} 监听器
- *
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-12-20
- */
-public interface ExerciseViewMsgListener {
+import android.view.View
+import androidx.annotation.NonNull
 
-    void onMsg(ExerciseViewMsg msg);
+class ExerciseFreeViewHolder(@NonNull itemView: View) : ExerciseViewHolder(itemView) {
+
+    override fun activateStep(data: Exercise.ViewData, stepIndex: Int, needToReset: Boolean) {
+        // Note: 自由模式仅包含输入框
+        resetEditorView(data)
+        focusOnEditor()
+    }
 }
