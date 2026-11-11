@@ -96,7 +96,7 @@ open class IMEditorView(
         }
     }
 
-    fun getXPadView(): XPadView {
+    fun getXPadView(): XPadView? {
         val mainboard: MainboardView = getBoard(BoardType.main)
         return mainboard.getXPadView()
     }
@@ -129,11 +129,11 @@ open class IMEditorView(
         this.enterAnim = AnimationUtils.loadAnimation(context, enterAnimResId)
 
         val mainboardView = findViewById<MainboardView>(R.id.mainboard)
-        mainboardView.setConfig(this.config)
+        mainboardView.setConfig(this.config!!)
         mainboardView.setListener(this)
 
         val favoriteboardView = findViewById<FavoriteboardView>(R.id.favoriteboard)
-        favoriteboardView.setConfig(this.config)
+        favoriteboardView.setConfig(this.config!!)
         favoriteboardView.setListener(this)
 
         // <<<<<<<<<<<< 面板管理
@@ -150,7 +150,7 @@ open class IMEditorView(
     protected open fun initCandidatesView(): CandidatesView? {
         val view = findViewById<CandidatesView>(R.id.candidates)
 
-        view.setConfig(this.config)
+        view.setConfig(this.config!!)
         view.setListener(this)
 
         return view
@@ -242,10 +242,10 @@ open class IMEditorView(
 
     private fun on_InputAudio_Play_Doing_Msg(data: InputAudioPlayMsgData) {
         if (data.audioType == InputAudioPlayMsgData.AudioType.PageFlip) {
-            if (this.config.bool(ConfigKey.disable_input_candidates_paging_audio) == true) {
+            if (this.config!!.bool(ConfigKey.disable_input_candidates_paging_audio) == true) {
                 return
             }
-        } else if (this.config.bool(ConfigKey.disable_key_clicked_audio) == true) {
+        } else if (this.config!!.bool(ConfigKey.disable_key_clicked_audio) == true) {
             return
         }
 
