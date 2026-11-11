@@ -17,12 +17,12 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.key;
+package org.crazydan.studio.app.ime.kuaizi.core.key
 
-import java.util.Objects;
-import java.util.function.Consumer;
-
-import org.crazydan.studio.app.ime.kuaizi.core.Key;
+import org.crazydan.studio.app.ime.kuaizi.common.Immutable
+import org.crazydan.studio.app.ime.kuaizi.core.Key
+import java.util.Objects
+import java.util.function.Consumer
 
 /**
  * 控制按键
@@ -30,37 +30,25 @@ import org.crazydan.studio.app.ime.kuaizi.core.Key;
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2023-06-28
  */
-public class CtrlKey extends TypedKey<CtrlKey.Type> {
-    private final static Builder builder = new Builder();
+class CtrlKey protected constructor(builder: Builder) : TypedKey<CtrlKey.Type>(builder) {
 
-    public final Option<?> option;
+    @JvmField
+    val option: Option<*>?
 
-    /** 构建 {@link CtrlKey} */
-    public static CtrlKey build(Consumer<Builder> c) {
-        return Builder.build(builder, c);
+    init {
+        this.option = builder.option
     }
 
-    /** 构建指定类型的 {@link CtrlKey} */
-    public static CtrlKey build(Type type) {
-        return build((b) -> b.type(type));
+    @Suppress("UNCHECKED_CAST")
+    fun <O : Option<*>> option(): O {
+        return this.option as O
     }
 
-    protected CtrlKey(Builder builder) {
-        super(builder);
-
-        this.option = builder.option;
+    override fun toString(): String {
+        return this.type.toString() + (if (this.label != null) "(" + this.label + ")" else "")
     }
 
-    public <O extends Option<?>> O option() {
-        return (O) this.option;
-    }
-
-    @Override
-    public String toString() {
-        return this.type + (this.label != null ? "(" + this.label + ")" : "");
-    }
-
-    public enum Type {
+    enum class Type {
         /** 占位按键 */
         NoOp,
         /** 空格 */
@@ -121,14 +109,14 @@ public class CtrlKey extends TypedKey<CtrlKey.Type> {
         XPad_Simulation_Terminated,
         ;
 
-        /** 判断指定的 {@link Key} 是否为当前类型的 {@link CtrlKey} */
-        public boolean match(Key key) {
-            return key instanceof CtrlKey && ((CtrlKey) key).type == this;
+        /** 判断指定的 [Key] 是否为当前类型的 [CtrlKey] */
+        fun match(key: Key?): Boolean {
+            return key is CtrlKey && (key as CtrlKey).type == this
         }
     }
 
     /** 拼音转换模式 */
-    public enum PinyinToggleMode {
+    enum class PinyinToggleMode {
         /** z/c/s 与 zh/ch/sh 的转换 */
         zcs_start,
         /** n 与 l 的转换 */
@@ -138,7 +126,7 @@ public class CtrlKey extends TypedKey<CtrlKey.Type> {
     }
 
     /** 输入候选字提交模式 */
-    public enum InputWordCommitMode {
+    enum class InputWordCommitMode(@JvmField val label: String) {
         /** 仅拼音 */
         only_pinyin("仅拼音"),
         /** 携带拼音 */
@@ -148,110 +136,99 @@ public class CtrlKey extends TypedKey<CtrlKey.Type> {
         /** 繁体 转换为 简体 */
         trad_to_simple("繁➙简"),
         ;
-
-        public final String label;
-
-        InputWordCommitMode(String label) {this.label = label;}
     }
 
     /** 在控制按键上附加的选项信息 */
-    public static class Option<T> {
-        public final T value;
+    class Option<T>(
+        @JvmField val value: T,
+    ) {
 
-        public Option(T value) {this.value = value;}
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) {
-                return true;
+        override fun equals(o: Any?): Boolean {
+            if (this === o) {
+                return true
             }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
+            if (o == null || javaClass != o.javaClass) {
+                return false
             }
 
-            Option<?> that = (Option<?>) o;
-            return Objects.equals(this.value, that.value);
+            val that = o as Option<*>
+            return Objects.equals(this.value, that.value)
         }
 
-        @Override
-        public int hashCode() {
-            return Objects.hash(this.value);
+        override fun hashCode(): Int {
+            return Objects.hash(this.value)
         }
     }
 
-    /** {@link CtrlKey} 的构建器 */
-    public static class Builder extends TypedKey.Builder<Builder, CtrlKey, CtrlKey.Type> {
-        public static final Consumer<Builder> noop = (b) -> {};
+    /** [CtrlKey] 的构建器 */
+    class Builder internal constructor() : TypedKey.Builder<Builder, CtrlKey, CtrlKey.Type>(30) {
 
-        private Option<?> option;
-
-        Builder() {
-            super(30);
-        }
+        var option: Option<*>? = null
 
         // ===================== Start: 构建函数 ===================
 
-        @Override
-        protected CtrlKey doBuild() {
-            switch (type()) {
-                case Enter: {
-                    label("回车");
-                    break;
-                }
-                case Space: {
-                    label("空格");
-                    break;
-                }
-                case Backspace: {
-                    label("回删");
-                    break;
-                }
+        override fun doBuild(): CtrlKey {
+            when (type()) {
+                Type.Enter -> label("回车")
+                Type.Space -> label("空格")
+                Type.Backspace -> label("回删")
+                else -> {}
             }
 
-            switch (type()) {
-                case Space: {
-                    value(" ");
-                    break;
-                }
-                case Enter: {
-                    value("\n");
-                    break;
-                }
-                default: {
-                    value(label());
-                }
+            when (type()) {
+                Type.Space -> value(" ")
+                Type.Enter -> value("\n")
+                else -> value(label())
             }
 
-            return new CtrlKey(this);
+            return CtrlKey(this)
         }
 
-        @Override
-        public int hashCode() {
-            return Objects.hash(super.hashCode(), this.option);
+        override fun hashCode(): Int {
+            return Objects.hash(super.hashCode(), this.option)
         }
 
-        @Override
-        protected void reset() {
-            super.reset();
+        override fun reset() {
+            super.reset()
 
-            this.option = null;
+            this.option = null
         }
 
         // ===================== End: 构建函数 ===================
 
         // ===================== Start: 构建配置 ===================
 
-        @Override
-        public Builder from(CtrlKey key) {
-            return super.from(key).option(key.option);
+        override fun from(key: CtrlKey): Builder {
+            return super.from(key).option(key.option)
         }
 
         /** @see CtrlKey#option */
-        public Builder option(Option<?> option) {
-            this.option = option;
-            return this;
+        fun option(option: Option<*>?): Builder {
+            this.option = option
+            return this
         }
 
         // ===================== End: 构建配置 ===================
+
+        companion object {
+            @JvmField
+            val noop: Consumer<Builder> = Consumer { }
+        }
+    }
+
+    companion object {
+        private val builder = Builder()
+
+        /** 构建 [CtrlKey] */
+        @JvmStatic
+        fun build(c: Consumer<Builder>): CtrlKey {
+            return Immutable.Builder.build(builder, c)
+        }
+
+        /** 构建指定类型的 [CtrlKey] */
+        @JvmStatic
+        fun build(type: Type): CtrlKey {
+            return build { b -> b.type(type) }
+        }
     }
 }

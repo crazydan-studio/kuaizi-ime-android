@@ -17,11 +17,10 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.key;
+package org.crazydan.studio.app.ime.kuaizi.core.key
 
-import java.util.Objects;
-
-import org.crazydan.studio.app.ime.kuaizi.core.Key;
+import org.crazydan.studio.app.ime.kuaizi.core.Key
+import java.util.Objects
 
 /**
  * 可细分类型的按键
@@ -29,59 +28,53 @@ import org.crazydan.studio.app.ime.kuaizi.core.Key;
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2024-12-30
  */
-public abstract class TypedKey<T extends Enum<?>> extends Key {
+abstract class TypedKey<T : Enum<*>> protected constructor(builder: Builder<*, *, T>) : Key(builder) {
     /** 按键的类型 */
-    public final T type;
+    @JvmField
+    val type: T?
 
-    protected TypedKey(Builder<?, ?, T> builder) {
-        super(builder);
-
-        this.type = builder.type;
+    init {
+        this.type = builder.type
     }
 
-    /** {@link TypedKey} 的构建器 */
-    protected static abstract class Builder< //
-            B extends Builder<B, K, T>, //
-            K extends TypedKey<T>, //
-            T extends Enum<?> //
-            > //
-            extends Key.Builder<B, K> {
-        private T type;
+    /** [TypedKey] 的构建器 */
+    abstract class Builder<B : Builder<B, K, T>, K : TypedKey<T>, T : Enum<*>> protected constructor(
+        cacheSize: Int,
+    ) : Key.Builder<B, K>(cacheSize) {
 
-        protected Builder(int cacheSize) {
-            super(cacheSize);
-        }
+        var type: T? = null
 
         // ===================== Start: 构建函数 ===================
 
-        @Override
-        public int hashCode() {
-            return Objects.hash(super.hashCode(), this.type);
+        override fun hashCode(): Int {
+            return Objects.hash(super.hashCode(), this.type)
         }
 
-        @Override
-        protected void reset() {
-            super.reset();
+        override fun reset() {
+            super.reset()
 
-            this.type = null;
+            this.type = null
         }
 
         // ===================== End: 构建函数 ===================
 
         // ===================== Start: 构建配置 ===================
 
-        @Override
-        public B from(K key) {
-            return super.from(key).type(key.type);
+        @Suppress("UNCHECKED_CAST")
+        override fun from(key: K): B {
+            return super.from(key).type(key.type!!) as B
         }
 
         /** @see TypedKey#type */
-        public B type(T type) {
-            this.type = type;
-            return (B) this;
+        @Suppress("UNCHECKED_CAST")
+        fun type(type: T): B {
+            this.type = type
+            return this as B
         }
 
-        public T type() {return this.type;}
+        fun type(): T? {
+            return this.type
+        }
 
         // ===================== End: 构建配置 ===================
     }

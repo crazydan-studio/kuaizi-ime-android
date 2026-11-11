@@ -17,11 +17,11 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.core.key;
+package org.crazydan.studio.app.ime.kuaizi.core.key
 
-import java.util.function.Consumer;
-
-import org.crazydan.studio.app.ime.kuaizi.core.Key;
+import org.crazydan.studio.app.ime.kuaizi.common.Immutable
+import org.crazydan.studio.app.ime.kuaizi.core.Key
+import java.util.function.Consumer
 
 /**
  * 数学计算运算符按键
@@ -29,25 +29,14 @@ import org.crazydan.studio.app.ime.kuaizi.core.Key;
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2023-09-18
  */
-public class MathOpKey extends TypedKey<MathOpKey.Type> {
-    private final static Builder builder = new Builder();
+class MathOpKey protected constructor(builder: Builder) : TypedKey<MathOpKey.Type>(builder) {
 
-    /** 构建 {@link MathOpKey} */
-    public static MathOpKey build(Consumer<Builder> c) {
-        return Builder.build(builder, c);
-    }
-
-    protected MathOpKey(Builder builder) {
-        super(builder);
-    }
-
-    @Override
-    public String toString() {
-        return this.type + "(" + this.value + ")";
+    override fun toString(): String {
+        return this.type.toString() + "(" + this.value + ")"
     }
 
     /** 算术运算按键类型，包括运算符和百分号等 */
-    public enum Type {
+    enum class Type(@JvmField val text: String) {
         /** 数学 = */
         Equal("="),
         /** 数学 + */
@@ -72,55 +61,44 @@ public class MathOpKey extends TypedKey<MathOpKey.Type> {
         Dot("."),
         ;
 
-        public final String text;
-
-        Type(String text) {
-            this.text = text;
+        /** 判断指定的 [Key] 是否为当前类型的 [MathOpKey] */
+        fun match(key: Key?): Boolean {
+            return key is MathOpKey && (key as MathOpKey).type == this
         }
 
-        /** 判断指定的 {@link Key} 是否为当前类型的 {@link MathOpKey} */
-        public boolean match(Key key) {
-            return key instanceof MathOpKey && ((MathOpKey) key).type == this;
-        }
+        /** 判断指定的 [Key] 是否为 [MathOpKey] 的运算符 */
+        companion object {
+            @JvmStatic
+            fun isOperator(key: Key?): Boolean {
+                if (key !is MathOpKey) {
+                    return false
+                }
 
-        /** 判断指定的 {@link Key} 是否为 {@link MathOpKey} 的运算符 */
-        public static boolean isOperator(Key key) {
-            if (!(key instanceof MathOpKey)) {
-                return false;
+                // 确保数字和非运算符之间无空格
+                when ((key as MathOpKey).type) {
+                    Percent, Permill, Permyriad -> return false
+                    else -> {}
+                }
+                return true
             }
-
-            // 确保数字和非运算符之间无空格
-            switch (((MathOpKey) key).type) {
-                case Percent:
-                case Permill:
-                case Permyriad:
-                    return false;
-            }
-            return true;
         }
     }
 
-    /** {@link MathOpKey} 的构建器 */
-    public static class Builder extends TypedKey.Builder<Builder, MathOpKey, Type> {
-        public static final Consumer<Builder> noop = (b) -> {};
-
-        Builder() {
-            super(20);
-        }
+    /** [MathOpKey] 的构建器 */
+    class Builder internal constructor() : TypedKey.Builder<Builder, MathOpKey, Type>(20) {
 
         // ===================== Start: 构建函数 ===================
 
-        @Override
-        protected MathOpKey doBuild() {
+        override fun doBuild(): MathOpKey {
             // Note: 对于括号，会在输入时拆分并为 value/label 赋值
             if (value() == null) {
-                value(type().text);
+                value(type()!!.text)
             }
             if (label() == null) {
-                label(value());
+                label(value())
             }
 
-            return new MathOpKey(this);
+            return MathOpKey(this)
         }
 
         // ===================== End: 构建函数 ===================
@@ -128,5 +106,20 @@ public class MathOpKey extends TypedKey<MathOpKey.Type> {
         // ===================== Start: 构建配置 ===================
 
         // ===================== End: 构建配置 ===================
+
+        companion object {
+            @JvmField
+            val noop: Consumer<Builder> = Consumer { }
+        }
+    }
+
+    companion object {
+        private val builder = Builder()
+
+        /** 构建 [MathOpKey] */
+        @JvmStatic
+        fun build(c: Consumer<Builder>): MathOpKey {
+            return Immutable.Builder.build(builder, c)
+        }
     }
 }
