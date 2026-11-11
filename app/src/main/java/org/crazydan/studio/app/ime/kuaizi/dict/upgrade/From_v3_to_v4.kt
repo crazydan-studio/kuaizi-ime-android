@@ -17,23 +17,29 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.dict;
+package org.crazydan.studio.app.ime.kuaizi.dict.upgrade
 
-import java.util.List;
-import java.util.Map;
-
-import org.crazydan.studio.app.ime.kuaizi.core.input.InputWord;
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import org.crazydan.studio.app.ime.kuaizi.IMEditorDict
+import org.crazydan.studio.app.ime.kuaizi.common.utils.DBUtils.openSQLite
+import org.crazydan.studio.app.ime.kuaizi.common.utils.DBUtils.vacuumSQLite
 
 /**
+ * 从 v3 版本升级到 v4 版本
+ *
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2023-08-26
+ * @date 2025-03-26
  */
-public class Emojis {
-    public static final String GROUP_GENERAL = "常用";
+class From_v3_to_v4 : Upgrader() {
 
-    public final Map<String, List<InputWord>> groups;
+    override fun upgrade(context: Context, dict: IMEditorDict) {
+        val userDBFile = dict.getUserDBFile(context)
 
-    public Emojis(Map<String, List<InputWord>> groups) {
-        this.groups = groups;
+        openSQLite(userDBFile, false).use { targetDB ->
+            From_v0.initFavoriteTables(targetDB)
+
+            vacuumSQLite(targetDB)
+        }
     }
 }

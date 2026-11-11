@@ -17,29 +17,17 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.dict;
+package org.crazydan.studio.app.ime.kuaizi.dict
 
-import java.util.List;
-
-import org.crazydan.studio.app.ime.kuaizi.core.input.InputWord;
-import org.crazydan.studio.app.ime.kuaizi.core.input.word.PinyinWord;
+import org.crazydan.studio.app.ime.kuaizi.core.input.InputWord
 
 /**
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2023-10-09
+ * @date 2023-08-26
  */
-public class UserInputData {
-    public final List<List<PinyinWord>> phrases;
-    public final List<InputWord> emojis;
-    public final List<String> latins;
+class Emojis(@JvmField val groups: Map<String, List<InputWord>>) {
 
-    public UserInputData(List<List<PinyinWord>> phrases, List<InputWord> emojis, List<String> latins) {
-        this.phrases = phrases;
-        this.emojis = emojis;
-        this.latins = latins;
-    }
-
-    public boolean isEmpty() {
-        return this.phrases.isEmpty() && this.emojis.isEmpty() && this.latins.isEmpty();
+    companion object {
+        const val GROUP_GENERAL = "常用"
     }
 }

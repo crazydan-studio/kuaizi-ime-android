@@ -17,24 +17,16 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.dict;
+package org.crazydan.studio.app.ime.kuaizi.dict
+
+import android.database.sqlite.SQLiteDatabase
+import org.crazydan.studio.app.ime.kuaizi.common.Async
 
 /**
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2024-10-27
+ * @date 2025-03-27
  */
-public enum DictDBType {
-    /** 用户库，即存放用户数据的库，应用运行期的数据均存放在该库中 */
-    user("ime_user_dict.db"),
-
-    /** 应用安装包内的字典库 */
-    app_word("pinyin_word_dict.app.db"),
-    /** 应用安装包内的词典库 */
-    app_phrase("pinyin_phrase_dict.app.db");
-
-    public final String filename;
-
-    DictDBType(String filename) {
-        this.filename = filename;
-    }
-}
+abstract class BaseDBDict protected constructor(
+    @JvmField protected val db: SQLiteDatabase,
+    @JvmField protected val async: Async,
+)

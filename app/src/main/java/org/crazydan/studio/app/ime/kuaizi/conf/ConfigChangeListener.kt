@@ -17,21 +17,10 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.dict;
+package org.crazydan.studio.app.ime.kuaizi.conf
 
-import android.database.sqlite.SQLiteDatabase;
-import org.crazydan.studio.app.ime.kuaizi.common.Async;
-
-/**
- * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2025-03-27
- */
-public abstract class BaseDBDict {
-    protected final SQLiteDatabase db;
-    protected final Async async;
-
-    BaseDBDict(SQLiteDatabase db, Async async) {
-        this.db = db;
-        this.async = async;
-    }
+/** 配置变更监听器 */
+fun interface ConfigChangeListener {
+    /** 仅当新旧配置值不相等时才会触发 */
+    fun onChanged(key: ConfigKey, oldValue: Any?, newValue: Any?)
 }

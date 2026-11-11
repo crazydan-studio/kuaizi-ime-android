@@ -17,17 +17,19 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.dict;
-
-import java.util.Arrays;
+package org.crazydan.studio.app.ime.kuaizi.dict
 
 /**
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
  * @date 2023-08-28
  */
-public enum SymbolGroup {
+enum class SymbolGroup(
+    @JvmField val groupName: String,
+    symbolsArr: Array<Any?>,
+) {
+
     /** 汉语标点符号: https://zh.wikipedia.org/wiki/%E6%A0%87%E7%82%B9%E7%AC%A6%E5%8F%B7 */
-    han("中文", new Object[] {
+    han("中文", arrayOf<Any?>(
             //
             "，", "。", "？", "！", "：", "；", "、", "…", "～", "—", "·",
             //
@@ -52,9 +54,9 @@ public enum SymbolGroup {
             "︴", "〃", "﹁", "﹂", "﹃", "﹄", "︵", "︶", "︷", "︸", "︿",
             //
             "﹀", "︹", "︺", "︽", "︾", "︻", "︼", "ˆ", "ˇ",
-            }),
+            )),
     /** 拉丁文标点符号: https://zh.wikipedia.org/wiki/%E6%A0%87%E7%82%B9%E7%AC%A6%E5%8F%B7 */
-    latin("英文", new Object[] {
+    latin("英文", arrayOf<Any?>(
             //
             ",", ".", "?", "!", ":", ";", "@", "#", "$", "%",
             //
@@ -65,12 +67,12 @@ public enum SymbolGroup {
             pair("(", ")"), pair("[", "]"), pair("{", "}"), pair("<", ">"),
             //
             "(", ")", "[", "]", "{", "}", "<", ">",
-            }),
+            )),
 
     /**
      * 数学符号：https://coolsymbol.com/pi-symbol-infinity-symbol-sum-sigma-symbol-square-root-symbol-integral-symbol-math-signs.html
      */
-    math("数学", new String[] {
+    math("数学", arrayOf<Any?>(
             //
             "+", "-", "=", "^", "%", "℅", "‰", "‱", "π", "∞",
             //
@@ -137,11 +139,11 @@ public enum SymbolGroup {
             "⅜", "¾", "⅗", "⅝", "⅞", "⅘", "¼", "⅐", "⅑", "⅒",
             //
             "↉",
-            }),
+            )),
     /**
      * 箭头符号：https://coolsymbol.com/arrow-symbols-arrow-signs.html
      */
-    arrow("箭头", new String[] {
+    arrow("箭头", arrayOf<Any?>(
             //
             "↕", "↖", "↗", "↘", "↙", "↚", "↛", "↜", "↝", "↞",
             //
@@ -214,13 +216,13 @@ public enum SymbolGroup {
             "⥾", "⥿", "⤼", "⤽", "⤾", "⤿", "⤸", "⤺", "⤹", "⤻",
             //
             "⥀", "⥁", "⟲", "⟳",
-            }),
+            )),
     /**
      * 序号符号：
      * - https://tool.lmeee.com/fuhao/shuzi
      * - https://coolsymbol.com/number-symbols.html
      */
-    index("序号", new String[] {
+    index("序号", arrayOf<Any?>(
             //
             "⓪", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨",
             //
@@ -283,13 +285,13 @@ public enum SymbolGroup {
             "⒦", "⒧", "⒨", "⒩", "⒪", "⒫", "⒬", "⒭", "⒮", "⒯",
             //
             "⒰", "⒱", "⒲", "⒳", "⒴", "⒵",
-            }),
+            )),
     /**
      * 几何符号：
      * - https://tool.lmeee.com/fuhao/sanjiao
      * - https://coolsymbol.com/
      */
-    geometry("几何", new String[] {
+    geometry("几何", arrayOf<Any?>(
             //
             "❏", "❐", "❑", "❒", "▀", "▁", "▂", "▃", "▄", "▅",
             //
@@ -374,9 +376,9 @@ public enum SymbolGroup {
             "⊬", "⊭", "⊮", "⊯", "⊺", "〦", "〧", "〨", "˦", "˧",
             //
             "˨", "⑁", "⑂", "⑃", "∟",
-            }),
+            )),
     /** https://coolsymbol.com/ */
-    misc("杂项", new String[] {
+    misc("杂项", arrayOf<Any?>(
             //
             "★", "☆", "✡", "✦", "✧", "✩", "✪", "✫", "✬", "✭",
             //
@@ -417,11 +419,11 @@ public enum SymbolGroup {
             "☼", "☽", "☾", "♁", "♨", "❄", "❅", "❆", "☇", "☈",
             //
             "☄",
-            }),
+            )),
     /**
      * 其他符号：https://tool.lmeee.com/fuhao/teshu
      */
-    other("其他", new String[] {
+    other("其他", arrayOf<Any?>(
             //
             "☯", "☭", "☻", "♂", "♀", "の", "あ", "ぃ", "￡", "Ю",
             //
@@ -438,25 +440,19 @@ public enum SymbolGroup {
             "☥", "☩", "☧", "☬", "♆", "༄", "இ", "ண", "Ψ", "Ұ",
             //
             "￠", "лв", "円", "र", "Kč", "zł",
-            }),
+            )),
     ;
 
-    public final String name;
-    public final Symbol[] symbols;
+    @JvmField
+    val symbols: Array<Symbol> = symbolsArr.map { s ->
+        if (s is String) single(s) else s as Symbol
+    }.toTypedArray()
+}
 
-    SymbolGroup(String name, Object[] symbols) {
-        this.name = name;
-        this.symbols = Arrays.stream(symbols)
-                             .map((s) -> s instanceof String ? single(s.toString()) : s)
-                             .map((s) -> (Symbol) s)
-                             .toArray(Symbol[]::new);
-    }
+private fun single(text: String): Symbol {
+    return Symbol.single(text)
+}
 
-    private static Symbol single(String text) {
-        return Symbol.single(text);
-    }
-
-    private static Symbol pair(String left, String right) {
-        return Symbol.pair(left, right);
-    }
+private fun pair(left: String, right: String): Symbol {
+    return Symbol.pair(left, right)
 }

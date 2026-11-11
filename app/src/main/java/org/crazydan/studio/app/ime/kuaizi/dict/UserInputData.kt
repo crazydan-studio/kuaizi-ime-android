@@ -17,34 +17,22 @@
  * If not, see <https://www.gnu.org/licenses/lgpl-3.0.en.html#license-text>.
  */
 
-package org.crazydan.studio.app.ime.kuaizi.dict.upgrade;
+package org.crazydan.studio.app.ime.kuaizi.dict
 
-import java.io.File;
-
-import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import org.crazydan.studio.app.ime.kuaizi.IMEditorDict;
-
-import static org.crazydan.studio.app.ime.kuaizi.common.utils.DBUtils.openSQLite;
-import static org.crazydan.studio.app.ime.kuaizi.common.utils.DBUtils.vacuumSQLite;
-import static org.crazydan.studio.app.ime.kuaizi.dict.upgrade.From_v0.initFavoriteTables;
+import org.crazydan.studio.app.ime.kuaizi.core.input.InputWord
+import org.crazydan.studio.app.ime.kuaizi.core.input.word.PinyinWord
 
 /**
- * 从 v3 版本升级到 v4 版本
- *
  * @author <a href="mailto:flytreeleft@crazydan.org">flytreeleft</a>
- * @date 2025-03-26
+ * @date 2023-10-09
  */
-public class From_v3_to_v4 extends Upgrader {
+class UserInputData(
+    @JvmField val phrases: List<List<PinyinWord>>,
+    @JvmField val emojis: List<InputWord>,
+    @JvmField val latins: List<String>,
+) {
 
-    @Override
-    public void upgrade(Context context, IMEditorDict dict) {
-        File userDBFile = dict.getUserDBFile(context);
-
-        try (SQLiteDatabase targetDB = openSQLite(userDBFile, false)) {
-            initFavoriteTables(targetDB);
-
-            vacuumSQLite(targetDB);
-        }
+    fun isEmpty(): Boolean {
+        return this.phrases.isEmpty() && this.emojis.isEmpty() && this.latins.isEmpty()
     }
 }
