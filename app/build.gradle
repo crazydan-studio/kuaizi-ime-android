@@ -12,8 +12,8 @@ android {
         minSdk 25
         targetSdk 35
         // https://developer.android.com/studio/publish/versioning
-        versionCode 311
-        versionName '3.1.1'
+        versionCode 312
+        versionName '3.1.2'
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
