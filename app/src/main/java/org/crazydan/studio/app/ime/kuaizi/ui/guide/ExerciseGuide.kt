@@ -280,7 +280,7 @@ class ExerciseGuide : ImeIntegratedActivity(R.layout.guide_exercise_main_activit
                 this.imeConfig!!.set(ConfigKey.enable_x_input_pad, null)
                 this.imeConfig!!.set(ConfigKey.disable_user_input_data, null)
                 this.imeConfig!!.set(ConfigKey.disable_settings_btn, false)
-                this.imeConfig!!.set(ConfigKey.disable_input_clip_popup_tips, true)
+                this.imeConfig!!.set(ConfigKey.disable_input_clip_popup_tips, false)
             }
             Exercise.Mode.introduce -> {
                 this.imeConfig!!.set(ConfigKey.enable_x_input_pad, false)
