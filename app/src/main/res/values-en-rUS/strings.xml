@@ -105,8 +105,8 @@
     <string name="btn_feedback_open_link_without_extra_info">Continue without extra information</string>
     <string name="btn_feedback_open_link_with_extra_info">Continue with extra information</string>
     <!-- guide -->
-    <string name="btn_guide_confirm_alpha_user_agreement">OK, I agree to the agreement</string>
-    <string name="btn_guide_reject_alpha_user_agreement">NO, I reject the agreement</string>
+    <string name="btn_guide_confirm_this_agreement">OK, I agree to the agreement</string>
+    <string name="btn_guide_reject_this_agreement">NO, I reject the agreement</string>
     <string name="btn_guide_new_features_confirm">OK, I understand</string>
     <string name="btn_guide_try_exercises">Practice Exercises</string>
     <string name="btn_guide_show_preferences">Open Preferences</string>

@@ -51,6 +51,7 @@ import org.crazydan.studio.app.ime.kuaizi.ui.guide.ExerciseGuide;
  */
 public class Guide extends FollowSystemThemeActivity {
     private static final String pref_key_confirmed_alpha_user_agreement = "confirmed_alpha_user_agreement";
+    private static final String pref_key_confirmed_software_service_agreement = "confirmed_software_service_agreement";
     private static final String pref_key_confirmed_new_features_version = "confirmed_new_features_version";
 
     private SharedPreferences preferences;
@@ -107,6 +108,10 @@ public class Guide extends FollowSystemThemeActivity {
             showAlphaUserAgreementConfirmWindow();
         } else if (!isNewFeatureConfirmed()) {
             showNewFeatures();
+        }
+
+        if (!isSoftwareServiceAgreementConfirmed()) {
+            showSoftwareServiceAgreementConfirmWindow();
         }
 
         //tryExercises(null);
@@ -205,14 +210,30 @@ public class Guide extends FollowSystemThemeActivity {
                    .setView(R.layout.guide_alert_view)
                    .setTitle(R.string.title_about_alpha_user_agreement)
                    .setRawMessage(R.raw.text_about_alpha_user_agreement, appName)
-                   .setNegativeButton(R.string.btn_guide_reject_alpha_user_agreement, (dialog, which) -> {
+                   .setNegativeButton(R.string.btn_guide_reject_this_agreement, (dialog, which) -> {
                        // 关闭窗口
                        // https://gist.github.com/goliver79/8878498
                        finish();
                    })
-                   .setPositiveButton(R.string.btn_guide_confirm_alpha_user_agreement, (dialog, which) -> {
+                   .setPositiveButton(R.string.btn_guide_confirm_this_agreement, (dialog, which) -> {
                        confirmAlphaUserAgreement();
                        showNewFeatures();
+                   })
+                   .show();
+    }
+
+    private void showSoftwareServiceAgreementConfirmWindow() {
+        String appName = getResources().getString(R.string.app_name);
+
+        DialogAlert.with(this)
+                   .setView(R.layout.guide_alert_view)
+                   .setTitle(R.string.title_about_software_service_agreement)
+                   .setRawMessage(R.raw.text_about_software_service_agreement, appName)
+                   .setNegativeButton(R.string.btn_guide_reject_this_agreement, (dialog, which) -> {
+                       finish();
+                   })
+                   .setPositiveButton(R.string.btn_guide_confirm_this_agreement, (dialog, which) -> {
+                       confirmSoftwareServiceAgreement();
                    })
                    .show();
     }
@@ -224,9 +245,19 @@ public class Guide extends FollowSystemThemeActivity {
         return this.preferences.getBoolean(pref_key_confirmed_alpha_user_agreement, false);
     }
 
+    private boolean isSoftwareServiceAgreementConfirmed() {
+        return this.preferences.getBoolean(pref_key_confirmed_software_service_agreement, false);
+    }
+
     private void confirmAlphaUserAgreement() {
         PreferencesUtils.update(this.preferences, (editor) -> {
             editor.putBoolean(pref_key_confirmed_alpha_user_agreement, true);
+        });
+    }
+
+    private void confirmSoftwareServiceAgreement() {
+        PreferencesUtils.update(this.preferences, (editor) -> {
+            editor.putBoolean(pref_key_confirmed_software_service_agreement, true);
         });
     }
 
